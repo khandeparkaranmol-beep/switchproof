@@ -80,15 +80,12 @@ web/                    the React app (Vite + Recharts) — the product surface
 archive/verifier/       the earlier "Second Opinion" answer-verification project, kept for reference
 ```
 
-## Why the numbers are trustworthy
+## Measurement notes
 
-- **Reference-based**, so "quality" means "matches what you ship today," not a synthetic score.
-- **Confidence intervals** on every rate — a slice with too few rows is flagged `low-n`, and
-  the switch verdict uses the lower bound.
-- **Deterministic cost** from measured tokens; the only soft inputs (price, volume) are yours
-  to set and only move the dollars.
-- **Honest mode reporting** — mock vs live is stated everywhere; a missing key never silently
-  degrades into a fake result.
+- **Accuracy** compares a prediction with the human-labeled intent. **Agreement** compares the two model predictions. The report displays both.
+- The all-open verdict uses the lower bound of a Wilson interval for overall agreement. For hybrid routing, each intent must meet the minimum sample count and satisfy the agreement threshold or match the frontier model’s accuracy on that intent. A low sample count is flagged in the report.
+- The hybrid result uses the known intents of the same tickets used to choose the allocation. Held-out performance with predicted intents is a separate evaluation.
+- Cost projections use observed token counts, the selected prices, and the assumed monthly request volume. The report identifies mock model runs.
 
 ---
 

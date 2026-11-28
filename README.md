@@ -1,37 +1,21 @@
 # SwitchProof
 
-**Prove you can move a task from an expensive frontier model to a cheap open model without
-losing quality — and put a dollar figure on the savings.**
+[![Open the live evaluation report](https://img.shields.io/badge/demo-interactive_evaluation_report-28665C)](https://khandeparkaranmol-beep.github.io/switchproof/)
 
-Teams know they're overpaying: token cost is now a real slice of AI-product burn, and
-open-weight models (Llama, Qwen, Mistral) are 10–100× cheaper and have closed much of the
-gap on common tasks. But nobody can tell whether the cheaper model is *good enough on their
-actual traffic*, so they stall and keep paying. SwitchProof answers that question with
-evidence.
+A customer says, “My card has not arrived yet.” In the case study, the cheaper model selects the human-labeled intent for a missing card. The frontier model interprets it as a request for a delivery estimate. SwitchProof measures how often each model gets each kind of ticket right and estimates what a change would cost.
 
-The wedge is **neutrality**: the model hosts, fine-tuners, and routers can't credibly grade
-their own homework. An independent proof-and-guard layer can.
+**[Explore the 900-ticket report](https://khandeparkaranmol-beep.github.io/switchproof/)** · [Read the case study](https://anmolkhandeparkar.com/switchproof.html)
 
----
+| Strategy | Accuracy on this Banking77 sample |
+| --- | ---: |
+| All tickets to the frontier model | 76.3% |
+| Hybrid allocation using known ticket intents | 79.2% |
 
-## How it works (Case 1 — you already run a frontier model)
+The analysis assigned 46.4% of the sample to the cheaper model. At one million calls a month and the report’s default token prices, the projected annual saving is about $15,000. The calculator lets you change both assumptions.
 
-The frontier model's own output on your real queries is your **free reference**. SwitchProof:
+## How to read the result
 
-1. Runs the cheap **open model** on the same inputs.
-2. Measures **agreement** with the frontier model — "would users notice a change?" — with a
-   **Wilson 95% confidence interval**, not a bare number.
-3. Breaks it down **per slice** (here, per intent). Slices where the open model drifts get
-   **kept on frontier**; the safe majority **switches to open**.
-4. Prices all of it: real measured token counts × your price assumptions × your monthly
-   volume, across three strategies — today (all frontier), naive (all open), and **hybrid**.
-5. Renders a **verdict**: SAFE_ALL / SAFE_HYBRID / NOT_YET, based on the *lower* confidence
-   bound, not luck.
-
-Demo task: **Banking77** — 77-way customer-support intent classification, a real
-high-volume, well-defined workload where switching actually pays.
-
----
+Both models classify the same tickets. The report compares their predictions with human labels, breaks errors down by intent, and shows confidence intervals for agreement. It selects and scores the allocation on the same labeled sample, using each ticket’s known intent. A production router would need to determine intent at request time and be evaluated on held-out tickets.
 
 ## Quickstart (no keys needed)
 
